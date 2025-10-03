@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Danh sách sinh viên</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    table, th, td { border: 1px solid #ccc; }
+    th, td { padding: 10px; text-align: center; }
+    th { background: #f2f2f2; }
+    h2 { margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+  <h2>Danh sách sinh viên</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Mã SV</th>
+        <th>Tên</th>
+        <th>Điểm LT</th>
+        <th>Điểm TH</th>
+        <th>Mô tả</th>
+        <th>Đánh giá</th>
+        <th>Lớp</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% students.forEach(sv => { %>
+        <tr>
+          <td><%= sv.maSV %></td>
+          <td><%= sv.ten %></td>
+          <td><%= sv.diemLT %></td>
+          <td><%= sv.diemTH %></td>
+          <td><%= sv.moTa %></td>
+          <td><%= sv.danhGia %></td>
+          <td>
+            <% 
+              let lop = classes.find(c => c.maLop === sv.lop);
+              if (lop) { %>
+              <%= lop.tenLop %>
+            <% } else { %>
+              <%= sv.lop %>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>
